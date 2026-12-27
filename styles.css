@@ -560,3 +560,17 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
 @media(min-width:1180px){.tent-row.n5{grid-template-columns:repeat(5,minmax(0,1fr))}.tent-row.n6{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(min-width:1280px){.aisle .pieces{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.opening.is-leaving{display:none}}
+
+/* ---------- photos are shown whole ----------
+   A product's photo is the picture the shop posted, uncut: in the lists, on its own page and in the bag (Jafar, 27 Dec 2026).
+   --pic is the shape of its place in the lists: the shape most of this shop's photos have. The home page follows the same rule: its shapes hold the whole photo. */
+:root{--pic:1.33}
+.peel>img,.peel>.noimg{aspect-ratio:var(--pic);height:auto;object-fit:contain}
+.one-pic img{height:auto;aspect-ratio:auto;object-fit:contain}
+.toast img,.line-img img{object-fit:contain}
+/* -- the home page: its shapes hold the whole photo -- */
+.pan img{object-fit:contain;background:#fff}
+.dia{background:#f3ede3}
+.dia img{object-fit:contain;padding:25%}
+.tuck img{object-fit:contain}
+.fan img{aspect-ratio:var(--pic);object-fit:contain;background:#fff}
